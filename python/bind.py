@@ -63,7 +63,8 @@ def main() -> int:
         API + "/v1/orders", data=json.dumps(order).encode(), method="POST",
         headers={"Authorization": f"Bearer {api_key}",
                  "Content-Type": "application/json",
-                 "Accept": "application/json"},
+                 "Accept": "application/json",
+                 "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"},
     )
     try:
         with urllib.request.urlopen(req, timeout=180) as resp:
